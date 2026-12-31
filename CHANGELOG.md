@@ -13,7 +13,7 @@ Version plan: each completed phase bumps the minor version
 - `certifi` 2026.7.22 → 2026.11.20 (GHSA-6q48-6c7w-9gw2, critical) and `opentelemetry-api`
   1.45.0 → 1.46.2 (CVE-2026-114603, CVE-2026-126360) in both lockfiles. Both are
   transitive, so the weekly grouped updates did not pick them up.
-- Development tools only: `filelock` 4.0.12 → 4.7.0 (41 advisories, one high) and
+- Development tools only: `filelock` 4.0.12 → 4.7.0 (40 advisories, one high) and
   `setuptools` 84.0.0 → 84.2.1 (one low). Neither is in the published image.
 
 ### Changed
