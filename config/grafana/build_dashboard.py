@@ -1,4 +1,4 @@
-"""Generates config/grafana/dashboards/llm-gateway.json. Run: python config/grafana/build_dashboard.py
+"""Generates config/grafana/dashboards/ai-gateway.json. Run: python config/grafana/build_dashboard.py
 
 The dashboard is code: edit this file, regenerate, commit both.
 """
@@ -174,9 +174,9 @@ panel("table", "Judge: labels this month", 12, 8, 12, 66, [sql(
     ds=PG, desc="Scores and fixed labels only; no content is stored.")
 
 dashboard = {
-    "uid": "llm-gateway",
+    "uid": "ai-gateway",
     "title": "AI Gateway",
-    "tags": ["llm-gateway"],
+    "tags": ["ai-gateway"],
     "timezone": "browser",
     "refresh": "30s",
     "time": {"from": "now-1h", "to": "now"},
@@ -184,6 +184,6 @@ dashboard = {
     "editable": False,
     "panels": panels,
 }
-out = Path(__file__).parent / "dashboards" / "llm-gateway.json"
+out = Path(__file__).parent / "dashboards" / "ai-gateway.json"
 out.write_text(json.dumps(dashboard, indent=2) + "\n")
 print(f"wrote {out} ({len(panels)} panels)")

@@ -19,6 +19,11 @@ Version plan: each completed phase bumps the minor version
   others), Redis 8.12.2, Grafana 13.2.4 and its image renderer, authentik 2026.8.5, the
   Caddy image rebuild and `actions/setup-python` 7.1.0.
 - `scripts/e2e_prod.sh` prints the error when the stack fails to start.
+- The Grafana dashboard and its folder are named for this project: the address is now
+  `/d/ai-gateway` (was `/d/llm-gateway`), so update saved links.
+
+### Docs
+- The README and the deployment guide no longer point to the earlier routing-only project.
 
 ## [2.2.0] - 2026-10-13 (after phase 20: retention, approver notifications, evals through the gateway)
 

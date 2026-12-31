@@ -71,7 +71,7 @@ For docs screenshots, start the image renderer and render the dashboard:
 ```bash
 docker compose --profile screenshots up -d renderer
 curl -u admin:admin -o docs/img/dashboard.png \
-  "localhost:3000/render/d/llm-gateway/llm-gateway?orgId=1&from=now-15m&to=now&width=1600&height=1800&kiosk=true&theme=dark"
+  "localhost:3000/render/d/ai-gateway/ai-gateway?orgId=1&from=now-15m&to=now&width=1600&height=1800&kiosk=true&theme=dark"
 ```
 
 ## Decisions

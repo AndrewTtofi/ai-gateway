@@ -339,8 +339,7 @@ The gateway is the centre of a small set. Each of the others feeds it, asks it o
 
 ## The routing layer
 
-Stage four is a full model gateway, built first as
-[llm-gateway](https://github.com/AndrewTtofi/llm-gateway). Apps talk to one endpoint and
+Stage four is a full model gateway. Apps talk to one endpoint and
 ask for an alias; the gateway picks the provider, falls back when one fails, and records
 what the request cost. Clients use the OpenAI chat-completions format or the Anthropic
 Messages API. The formats are a compatibility detail: internally every request is one

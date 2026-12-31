@@ -1,8 +1,8 @@
 {
-  "uid": "llm-gateway",
+  "uid": "ai-gateway",
   "title": "AI Gateway",
   "tags": [
-    "llm-gateway"
+    "ai-gateway"
   ],
   "timezone": "browser",
   "refresh": "30s",
