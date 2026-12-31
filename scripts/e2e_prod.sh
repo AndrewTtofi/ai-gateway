@@ -5,7 +5,7 @@
 #
 #   scripts/e2e_prod.sh            # builds the image, runs the checks, tears everything down
 #
-# Needs ports 80, 443 and 127.0.0.1:8081 free. CI runs it on every pull request (ADR 0026).
+# Needs 127.0.0.1:8443 and 127.0.0.1:8081 free. CI runs it on every pull request (ADR 0026).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 work="$(mktemp -d)"
@@ -52,7 +52,7 @@ for _ in $(seq 1 60); do [ "$(healthy)" = 2 ] && break; sleep 1; done  # Docker 
 [ "$(healthy)" = 2 ] || fail "expected 2 healthy replicas, got $(healthy)"
 ok "2 healthy replicas"
 
-pub="https://localhost"
+pub="https://localhost:8443"   # the port in tests/e2e/compose.e2e.yml
 c() { curl -sk --max-time 30 "$@"; }
 [ "$(c -o /dev/null -w '%{http_code}' $pub/healthz)" = 200 ] || fail "public /healthz"
 c -I $pub/healthz | grep -qi '^strict-transport-security' || fail "HSTS header"

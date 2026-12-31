@@ -18,7 +18,8 @@ Version plan: each completed phase bumps the minor version
 - Dependencies: 20 Python packages (FastAPI, httpx, pydantic, redis, SQLAlchemy, uvicorn and
   others), Redis 8.12.2, Grafana 13.2.4 and its image renderer, authentik 2026.8.5, the
   Caddy image rebuild and `actions/setup-python` 7.1.0.
-- `scripts/e2e_prod.sh` prints the error when the stack fails to start.
+- `scripts/e2e_prod.sh` prints the error when the stack fails to start,
+  and uses port 8443 instead of 80 and 443, which are taken on some CI runners.
 - The Grafana dashboard and its folder are named for this project: the address is now
   `/d/ai-gateway` (was `/d/llm-gateway`), so update saved links.
 
