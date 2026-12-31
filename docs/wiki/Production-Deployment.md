@@ -16,8 +16,7 @@ Pushing a `v*` tag runs `.github/workflows/release.yml`:
 
 Before pushing, the workflow scans the amd64 build with Trivy (HIGH and CRITICAL, fixable).
 If the scan fails, nothing is published. The workflow runs only GitHub-owned actions, because the repository allows no third-party
-ones. Docker steps use the `docker` CLI and `buildx` on the runner. Releases before 2.0.0
-belong to the routing-only project and are published as `ghcr.io/andrewttofi/llm-gateway`.
+ones. Docker steps use the `docker` CLI and `buildx` on the runner.
 
 Verify an image before running it:
 

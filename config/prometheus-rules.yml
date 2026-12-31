@@ -40,7 +40,7 @@ groups:
         annotations:
           runbook_url: "https://github.com/AndrewTtofi/ai-gateway/wiki/Runbooks#gatewayerrorbudgetfastburn"
           summary: "Gateway is burning its error budget fast ({{ $value | humanizePercentage }} errors)"
-          dashboard: "/d/llm-gateway"
+          dashboard: "/d/ai-gateway"
       - alert: GatewayErrorBudgetSlowBurn
         expr: gateway:error_ratio:rate6h > (6 * 0.001) and gateway:error_ratio:rate30m > (6 * 0.001)
         for: 15m
