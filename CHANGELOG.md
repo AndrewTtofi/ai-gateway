@@ -14,6 +14,12 @@ Version plan: each completed phase bumps the minor version
   1.45.0 → 1.46.2 (CVE-2026-114603, CVE-2026-126360) in both lockfiles. Both are
   transitive, so the weekly grouped updates did not pick them up.
 
+### Changed
+- Dependencies: 20 Python packages (FastAPI, httpx, pydantic, redis, SQLAlchemy, uvicorn and
+  others), Redis 8.12.2, Grafana 13.2.4 and its image renderer, authentik 2026.8.5, the
+  Caddy image rebuild and `actions/setup-python` 7.1.0.
+- `scripts/e2e_prod.sh` prints the error when the stack fails to start.
+
 ## [2.2.0] - 2026-10-13 (after phase 20: retention, approver notifications, evals through the gateway)
 
 ### Added
