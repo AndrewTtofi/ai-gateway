@@ -21,7 +21,7 @@ jobs:
     # Keep the tags in sync with docker-compose.yml (Dependabot only bumps that one).
     services:
       redis:
-        image: redis:8.10.2-alpine
+        image: redis:8.12.2-alpine
         ports: ["6379:6379"]
         options: >-
           --health-cmd "redis-cli ping" --health-interval 2s --health-timeout 2s
