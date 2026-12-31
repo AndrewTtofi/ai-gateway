@@ -14,6 +14,24 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # A pull request that only touches documentation skips the slow jobs (image, production
+  # stack, identity). `test` always runs, and so does everything on main.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 2 }   # the merge commit and its parents
+      - id: diff
+        if: github.event_name == 'pull_request'
+        run: |
+          files="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+          echo "$files"
+          if [ -n "$files" ] && ! grep -qvE '^docs/|^[^/]+\.md$' <<<"$files"; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          fi
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -61,6 +79,9 @@ jobs:
       - name: lockfiles match requirements
         run: make lock && git diff --exit-code -- requirements.txt requirements-dev.txt
   docker:
+    needs: changes
+    # If `changes` itself fails, run anyway.
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -79,6 +100,9 @@ jobs:
   # The production compose stack, end to end, with the fake provider: TLS, two replicas,
   # migrations, admin, chat, streams, backup and restore drill (scripts/e2e_prod.sh).
   e2e:
+    needs: changes
+    # If `changes` itself fails, run anyway.
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -89,6 +113,9 @@ jobs:
   # over SCIM, calls the gateway with an OIDC token, changes group, is deactivated
   # (scripts/identity_e2e.sh, ADR 0029).
   identity:
+    needs: changes
+    # If `changes` itself fails, run anyway.
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
