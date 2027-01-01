@@ -9,6 +9,8 @@ Version plan: each completed phase bumps the minor version
 
 ## [Unreleased]
 
+## [2.2.1] - 2027-01-01 (dependency and security updates)
+
 ### Security
 - `certifi` 2026.7.22 → 2026.11.20 (GHSA-6q48-6c7w-9gw2, critical) and `opentelemetry-api`
   1.45.0 → 1.46.2 (CVE-2026-114603, CVE-2026-126360) in both lockfiles. Both are
